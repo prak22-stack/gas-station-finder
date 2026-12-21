@@ -1,0 +1,17 @@
+name: Build EXE
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name GasFinder --add-data "Seongnam.json;." app.py
+      - run: gh release create v${{ github.run_number }} dist/GasFinder.exe --title "Gas Finder" --notes "University exam project"
+        env:
+          GH_TOKEN: ${{ github.token }}
