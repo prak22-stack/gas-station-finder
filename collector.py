@@ -26,7 +26,7 @@ def fetch_stations(region, fuel):
         MODE = "live"
     except Exception:
         # Use a saved file, for example Seongnam.json
-        path = os.path.join(config.BASE_DIR, region + ".json")
+        path = os.path.join(os.path.dirname(__file__), region + ".json")
         if not os.path.exists(path):
             path += ".txt"  # Windows sometimes adds .txt
         if not os.path.exists(path):
